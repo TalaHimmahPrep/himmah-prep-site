@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GuideCover } from "@/components/GuideCover";
+import { BOOKING_URL } from "@/lib/booking";
 
 export const metadata: Metadata = {
   title: "Thank you — Himmah Prep",
   description:
-    "Thanks for requesting a consultation. A senior advisor will be in touch within one business day.",
+    "Thanks for requesting a consultation. Pick a time for your free 15-minute call.",
   robots: { index: false, follow: false },
 };
 
@@ -18,12 +19,21 @@ export default function ApplyThankYouPage() {
       <main>
         <section className="page-hero page-hero-tight">
           <div className="page-hero-inner">
-            <p className="eyebrow">You&apos;re on the list</p>
+            <p className="eyebrow">One more step</p>
             <h1 className="display">
-              We&apos;ll be in <em>touch.</em>
+              Pick a time <em>for your call.</em>
             </h1>
             <p className="lead">
-              A senior advisor will reach out within one business day to schedule your call.
+              Choose a 15-minute slot that suits you and we&apos;ll call you on the WhatsApp number
+              you gave us. It takes about 20 seconds.
+            </p>
+            <p style={{ marginTop: 24 }}>
+              <a className="btn btn-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Choose a time &rarr;
+              </a>
+            </p>
+            <p className="muted-sm" style={{ marginTop: 14 }}>
+              Prefer we pick? Do nothing and a senior advisor will message you within one business day.
             </p>
           </div>
         </section>
@@ -34,7 +44,7 @@ export default function ApplyThankYouPage() {
               <GuideCover />
             </div>
             <div className="product-meta">
-              <p className="eyebrow">In the meantime — students often start here</p>
+              <p className="eyebrow">While you wait — students often start here</p>
               <h2 className="serif product-title">
                 The U.S. Application <em>Guide.</em>
               </h2>

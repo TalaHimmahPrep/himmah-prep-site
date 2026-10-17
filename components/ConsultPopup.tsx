@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { BOOKING_URL } from "@/lib/booking";
 
 const STORAGE_KEY = "himmah_consult_popup";
 // Open once the visitor has scrolled past the hero (about one screen), or a
@@ -125,12 +126,17 @@ export function ConsultPopup() {
 
         {status === "ok" ? (
           <div className="popup-success">
-            <p className="eyebrow">You&apos;re on the list</p>
+            <p className="eyebrow">One more step</p>
             <h3 id="popup-heading" className="serif">
-              We&apos;ll be in <em>touch.</em>
+              Pick a time <em>for your call.</em>
             </h3>
             <p className="muted">
-              A senior advisor will reach out within one business day to schedule your call.
+              Choose a 15-minute slot and we&apos;ll call you on WhatsApp.
+            </p>
+            <p style={{ marginTop: 16 }}>
+              <a className="btn btn-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Choose a time &rarr;
+              </a>
             </p>
           </div>
         ) : (
@@ -140,8 +146,8 @@ export function ConsultPopup() {
               Tell us about <em>the student.</em>
             </h3>
             <p className="popup-sub muted">
-              A 30-minute call with one of our senior advisors — no obligation, just an honest
-              read on what&apos;s possible.
+              A free 15-minute call with one of our senior advisors — no obligation, just an
+              honest read on what&apos;s possible.
             </p>
             <form className="popup-form" onSubmit={onSubmit} noValidate>
               <label>
