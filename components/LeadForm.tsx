@@ -26,6 +26,7 @@ export function LeadForm() {
         data.get("parentPhone") ?? ""
       )}`.trim(),
       lookingFor: String(data.get("lookingFor") ?? ""),
+      referredBy: String(data.get("referredBy") ?? ""),
       website: String(data.get("website") ?? ""),
       // Ad attribution: /apply?source=fb-<concept> is forwarded to /api/lead
       source:
@@ -126,6 +127,15 @@ export function LeadForm() {
           <option>SAT / ACT tutoring only</option>
           <option>Not sure yet — want advice</option>
         </select>
+      </label>
+      <label className="full">
+        <span>Referred by a Himmah Prep family? (optional)</span>
+        <input
+          type="text"
+          name="referredBy"
+          placeholder="Name of the family or student who referred you"
+          autoComplete="off"
+        />
       </label>
 
       {/* Honeypot — visually hidden, ignored by humans, filled by bots */}

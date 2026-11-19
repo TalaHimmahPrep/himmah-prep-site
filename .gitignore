@@ -8,3 +8,5 @@ node_modules
 
 # Internal-only ad preview gallery (renders publicly otherwise)
 app/ads-preview/
+.vercel
+.env*

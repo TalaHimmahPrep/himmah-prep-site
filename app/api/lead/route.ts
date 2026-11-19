@@ -12,6 +12,8 @@ type LeadPayload = {
   currentSatScore?: string;
   parentPhone?: string;
   lookingFor?: string;
+  /** Name of the existing family who referred this lead (referral programme). */
+  referredBy?: string;
   source?: string;
   /** Hidden honeypot field — bots fill it, humans don't. */
   website?: string;
@@ -43,6 +45,7 @@ export async function POST(req: Request) {
   const currentSatScore = isString(body.currentSatScore) ? body.currentSatScore.trim() : "";
   const parentPhone = isString(body.parentPhone) ? body.parentPhone.trim() : "";
   const lookingFor = isString(body.lookingFor) ? body.lookingFor.trim() : "";
+  const referredBy = isString(body.referredBy) ? body.referredBy.trim().slice(0, 120) : "";
   const source = isString(body.source) ? body.source.trim() : "main-form";
   const isBootcampEnrollment = source.startsWith("sat-bootcamp");
 
@@ -84,7 +87,7 @@ export async function POST(req: Request) {
 
   const subject = isBootcampEnrollment
     ? `SAT Bootcamp enrollment — ${studentName} (${gradeLabel})`
-    : `Consultation request — ${studentName} (${gradeLabel})${lookingFor ? ` · ${lookingFor}` : ""} [${source}]`;
+    : `Consultation request — ${studentName} (${gradeLabel})${lookingFor ? ` · ${lookingFor}` : ""}${referredBy ? ` · referred by ${referredBy}` : ""} [${source}]`;
 
   const payload = {
     studentName,
@@ -96,6 +99,7 @@ export async function POST(req: Request) {
     ...(currentSatScore && { currentSatScore }),
     ...(parentPhone && { parentPhone }),
     ...(lookingFor && { lookingFor }),
+    ...(referredBy && { referredBy }),
     source,
     _subject: subject,
     _replyto: parentEmail,
@@ -149,6 +153,7 @@ export async function POST(req: Request) {
           ...(currentSatScore && { currentSatScore }),
           ...(parentPhone && { parentPhone }),
           ...(lookingFor && { lookingFor }),
+          ...(referredBy && { referredBy }),
           source,
           submittedAt: new Date().toISOString(),
         }),
