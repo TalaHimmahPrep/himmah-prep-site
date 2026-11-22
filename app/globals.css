@@ -2715,3 +2715,50 @@ section { scroll-margin-top: 80px; }
 .review-form .review-pkgs,
 .review-form .review-prompts { min-width: 0; max-width: 100%; }
 .review-form .intake-row > * { min-width: 0; }
+
+/* === Floating WhatsApp button === */
+.wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 20px 0 14px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(30, 23, 25, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.wa-float:hover {
+  background: #1ebe5b;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(30, 23, 25, 0.28);
+}
+.wa-float:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.wa-float svg { flex: none; }
+@media (max-width: 640px) {
+  .wa-float {
+    right: 16px;
+    bottom: 16px;
+    height: 56px;
+    width: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+  .wa-float-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float:hover { transition: none; transform: none; }
+}
