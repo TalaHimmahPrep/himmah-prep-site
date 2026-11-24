@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   description:
     "Ivy League college counseling and 1-on-1 SAT prep for students in Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman. Riyadh, Jeddah, Dubai, Doha and online. 100% acceptance track record. Free consultation.",
   metadataBase: new URL("https://www.himmahprep.com"),
+  verification: {
+    other: { "facebook-domain-verification": ["k918v9743x0qzehkl26hy9g5btb7xr"] },
+  },
   alternates: { canonical: "./" },
   applicationName: "Himmah Prep",
   authors: [{ name: "Himmah Prep" }],
