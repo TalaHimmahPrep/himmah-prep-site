@@ -72,24 +72,25 @@ export function LeadForm() {
     <>
       <div className="who-gate" role="group" aria-label="Who is booking?">
         <p className="who-gate-q">Who is booking the consultation?</p>
-        <div className="who-gate-btns">
-          <button
-            type="button"
-            className={`btn ${who === "parent" ? "btn-primary" : "btn-ghost"}`}
-            aria-pressed={who === "parent"}
-            onClick={() => setWho("parent")}
-          >
-            I&apos;m a parent
+        <div className="who-gate-opts">
+          <button type="button" className="who-opt" aria-pressed={who === "parent"} onClick={() => setWho("parent")}>
+            <span className="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg>
+            </span>
+            <b>I&apos;m a parent</b>
+            <small>Booking for my child</small>
           </button>
-          <button
-            type="button"
-            className={`btn ${who === "student" ? "btn-primary" : "btn-ghost"}`}
-            aria-pressed={who === "student"}
-            onClick={() => setWho("student")}
-          >
-            I&apos;m the student
+          <button type="button" className="who-opt" aria-pressed={who === "student"} onClick={() => setWho("student")}>
+            <span className="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9l10-4 10 4-10 4-10-4Z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/><path d="M22 9v6"/></svg>
+            </span>
+            <b>I&apos;m the student</b>
+            <small>Booking for myself</small>
           </button>
         </div>
+        {who === null && (
+          <p className="who-gate-hint">Takes two minutes. A senior advisor will reach out to you on WhatsApp.</p>
+        )}
         {who === "student" && (
           <p className="who-gate-note">
             Our plans are built around each family&apos;s budget and agreed with the parents, so a

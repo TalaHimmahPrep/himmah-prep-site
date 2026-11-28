@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LeadForm } from "@/components/LeadForm";
+import { AcceptedRotator } from "@/components/AcceptedRotator";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.himmahprep.com/apply" },
@@ -22,7 +23,8 @@ export default function ApplyPage() {
       <Header />
       <main>
         <section className="page-hero apply-hero">
-          <div className="page-hero-inner">
+          <div className="page-hero-inner apply-hero-split">
+            <div>
             <p className="eyebrow">Free consultation</p>
             <h1 className="display">
               Tell us about <em>the&nbsp;student.</em>
@@ -36,12 +38,19 @@ export default function ApplyPage() {
               <li>100% college acceptance track record</li>
               <li>Students admitted to every top-20 US university</li>
             </ul>
+            </div>
+            <div className="letters-desktop">
+              <AcceptedRotator />
+            </div>
           </div>
         </section>
 
         <section className="apply-grid">
           <div className="apply-form-card">
             <LeadForm />
+          </div>
+          <div className="letters-mobile">
+            <AcceptedRotator />
           </div>
           <aside className="apply-side">
             <p className="eyebrow">What happens next</p>
