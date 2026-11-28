@@ -281,6 +281,8 @@
 .hp4-cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
 .hp4-form { padding: 38px 36px; border-radius: 24px; background: var(--white); box-shadow: 0 40px 80px rgba(74, 15, 26, 0.35); }
 .hp4 .hp4-form .cta-form { margin: 0; max-width: none; }
+.hp4 .hp4-form .who-gate + .cta-form { margin-top: 26px; }
+.hp4 .hp4-form .who-gate-q { color: var(--ink); font-weight: 600; }
 .hp4 .hp4-form .cta-form span { color: var(--ink); font-weight: 600; font-size: 12.5px; }
 .hp4 .hp4-form .cta-form input, .hp4 .hp4-form .cta-form select { padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; font-size: 15.5px; transition: border-color 0.2s; }
 .hp4 .hp4-form .cta-form input:focus, .hp4 .hp4-form .cta-form select:focus { outline: none; box-shadow: none; border-bottom-color: var(--maroon); }

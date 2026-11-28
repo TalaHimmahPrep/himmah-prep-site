@@ -180,6 +180,8 @@
 .pg-cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .pg-form { padding: 36px 34px; border-radius: 24px; background: var(--color-surface); box-shadow: 0 40px 80px rgba(74, 15, 26, 0.35); }
 .pg .pg-form .cta-form { margin: 0; max-width: none; }
+.pg .pg-form .who-gate + .cta-form { margin-top: 26px; }
+.pg .pg-form .who-gate-q { color: var(--color-ink); font-weight: 600; }
 .pg .pg-form .cta-form span { color: var(--color-ink); font-weight: 600; font-size: 12.5px; }
 .pg .pg-form .cta-form input, .pg .pg-form .cta-form select { padding: 12px 0; border: 0; border-bottom: 1px solid var(--color-line); border-radius: 0; background: transparent; font-size: 15.5px; }
 .pg .pg-form .cta-form input:focus, .pg .pg-form .cta-form select:focus { outline: none; box-shadow: none; border-bottom-color: var(--color-primary); }
