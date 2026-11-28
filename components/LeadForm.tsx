@@ -5,20 +5,28 @@ import { useRouter } from "next/navigation";
 
 type Status = "idle" | "submitting" | "error";
 
+// The form is gated: a parent makes the booking. Students who click
+// "I'm the student" see a note instead of the form and cannot submit.
+type Who = null | "parent" | "student";
+// Plan answers that do not fire the Lead pixel event (see MetaPixel.tsx).
+const UNQUALIFIED = new Set(["Exploring"]);
+
 export function LeadForm() {
   const router = useRouter();
+  const [who, setWho] = useState<Who>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (status === "submitting" || who !== "parent") return;
     setStatus("submitting");
     setError(null);
 
     const form = e.currentTarget;
     const data = new FormData(form);
     const payload = {
+      parentName: String(data.get("parentName") ?? ""),
       studentName: String(data.get("studentName") ?? ""),
       gradeLevel: String(data.get("gradeLevel") ?? ""),
       parentEmail: String(data.get("parentEmail") ?? ""),
@@ -26,6 +34,7 @@ export function LeadForm() {
         data.get("parentPhone") ?? ""
       )}`.trim(),
       lookingFor: String(data.get("lookingFor") ?? ""),
+      plan: String(data.get("plan") ?? ""),
       referredBy: String(data.get("referredBy") ?? ""),
       website: String(data.get("website") ?? ""),
       // Ad attribution: /apply?source=fb-<concept> is forwarded to /api/lead
@@ -47,8 +56,12 @@ export function LeadForm() {
         setError(json.error ?? "Something went wrong. Please email us instead.");
         return;
       }
+      // Pass the plan answer through so the pixel can fire Lead only for
+      // qualified requests (see components/MetaPixel.tsx).
+      const plan = String(data.get("plan") ?? "");
+      const q = plan && !UNQUALIFIED.has(plan) ? "1" : "0";
       form.reset();
-      router.push("/apply/thank-you");
+      router.push(`/apply/thank-you?plan=${encodeURIComponent(plan)}&q=${q}`);
     } catch {
       setStatus("error");
       setError("Couldn't reach the server. Please try again.");
@@ -56,7 +69,48 @@ export function LeadForm() {
   }
 
   return (
+    <>
+      <div className="who-gate" role="group" aria-label="Who is booking?">
+        <p className="who-gate-q">Who is booking the consultation?</p>
+        <div className="who-gate-btns">
+          <button
+            type="button"
+            className={`btn ${who === "parent" ? "btn-primary" : "btn-ghost"}`}
+            aria-pressed={who === "parent"}
+            onClick={() => setWho("parent")}
+          >
+            I&apos;m a parent
+          </button>
+          <button
+            type="button"
+            className={`btn ${who === "student" ? "btn-primary" : "btn-ghost"}`}
+            aria-pressed={who === "student"}
+            onClick={() => setWho("student")}
+          >
+            I&apos;m the student
+          </button>
+        </div>
+        {who === "student" && (
+          <p className="who-gate-note">
+            Our plans are built around each family&apos;s budget and agreed with the parents, so a
+            parent makes the booking. Share this page with them and they can request the
+            consultation in two minutes.
+          </p>
+        )}
+      </div>
+
+      {who === "parent" && (
     <form className="cta-form" onSubmit={onSubmit} noValidate>
+      <label>
+        <span>Your name</span>
+        <input
+          type="text"
+          name="parentName"
+          required
+          placeholder="e.g. Noura Al-Hassan"
+          autoComplete="name"
+        />
+      </label>
       <label>
         <span>Student&apos;s name</span>
         <input
@@ -64,7 +118,7 @@ export function LeadForm() {
           name="studentName"
           required
           placeholder="e.g. Layla Al-Hassan"
-          autoComplete="name"
+          autoComplete="off"
         />
       </label>
       <label>
@@ -129,6 +183,20 @@ export function LeadForm() {
         </select>
       </label>
       <label className="full">
+        <span>Our counseling plans are annual. Which are you considering?</span>
+        <select name="plan" required defaultValue="">
+          <option value="" disabled>
+            Select…
+          </option>
+          <option value="Foundation">Foundation — one private session a month</option>
+          <option value="Signature">Signature — two sessions a month, essays reviewed every two weeks</option>
+          <option value="Elite">Elite — weekly sessions, unlimited essay reviews</option>
+          <option value="Essays or SAT only">Essay support or SAT tutoring only</option>
+          <option value="Exploring">Not sure yet — just exploring</option>
+        </select>
+        <small className="field-note">Plans are built around each family&apos;s budget, starting at $2,000 USD a year. Pricing is confirmed on the call.</small>
+      </label>
+      <label className="full">
         <span>Referred by a Himmah Prep family? (optional)</span>
         <input
           type="text"
@@ -154,5 +222,7 @@ export function LeadForm() {
 
       {error && <p className="cta-error">{error}</p>}
     </form>
+      )}
+    </>
   );
 }

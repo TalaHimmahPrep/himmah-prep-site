@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 type LeadPayload = {
+  parentName?: string;
   studentName: string;
   gradeLevel?: string;
   parentEmail: string;
@@ -12,6 +13,8 @@ type LeadPayload = {
   currentSatScore?: string;
   parentPhone?: string;
   lookingFor?: string;
+  /** Which annual plan the family is considering (qualifying question on /apply). */
+  plan?: string;
   /** Name of the existing family who referred this lead (referral programme). */
   referredBy?: string;
   source?: string;
@@ -36,6 +39,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  const parentName = isString(body.parentName) ? body.parentName.trim().slice(0, 120) : "";
   const studentName = isString(body.studentName) ? body.studentName.trim() : "";
   const gradeLevel = isString(body.gradeLevel) ? body.gradeLevel.trim() : "";
   const parentEmail = isString(body.parentEmail) ? body.parentEmail.trim() : "";
@@ -45,6 +49,7 @@ export async function POST(req: Request) {
   const currentSatScore = isString(body.currentSatScore) ? body.currentSatScore.trim() : "";
   const parentPhone = isString(body.parentPhone) ? body.parentPhone.trim() : "";
   const lookingFor = isString(body.lookingFor) ? body.lookingFor.trim() : "";
+  const plan = isString(body.plan) ? body.plan.trim().slice(0, 40) : "";
   const referredBy = isString(body.referredBy) ? body.referredBy.trim().slice(0, 120) : "";
   const source = isString(body.source) ? body.source.trim() : "main-form";
   const isBootcampEnrollment = source.startsWith("sat-bootcamp");
@@ -87,9 +92,10 @@ export async function POST(req: Request) {
 
   const subject = isBootcampEnrollment
     ? `SAT Bootcamp enrollment — ${studentName} (${gradeLabel})`
-    : `Consultation request — ${studentName} (${gradeLabel})${lookingFor ? ` · ${lookingFor}` : ""}${referredBy ? ` · referred by ${referredBy}` : ""} [${source}]`;
+    : `Consultation request — ${studentName} (${gradeLabel})${parentName ? ` · parent ${parentName}` : ""}${plan ? ` · ${plan}` : ""}${lookingFor ? ` · ${lookingFor}` : ""}${referredBy ? ` · referred by ${referredBy}` : ""} [${source}]`;
 
   const payload = {
+    ...(parentName && { parentName }),
     studentName,
     gradeLevel: gradeLabel,
     parentEmail,
@@ -99,6 +105,7 @@ export async function POST(req: Request) {
     ...(currentSatScore && { currentSatScore }),
     ...(parentPhone && { parentPhone }),
     ...(lookingFor && { lookingFor }),
+    ...(plan && { plan }),
     ...(referredBy && { referredBy }),
     source,
     _subject: subject,
@@ -144,6 +151,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...(parentName && { parentName }),
           studentName,
           gradeLevel: gradeLabel,
           parentEmail,
@@ -153,6 +161,7 @@ export async function POST(req: Request) {
           ...(currentSatScore && { currentSatScore }),
           ...(parentPhone && { parentPhone }),
           ...(lookingFor && { lookingFor }),
+          ...(plan && { plan }),
           ...(referredBy && { referredBy }),
           source,
           submittedAt: new Date().toISOString(),

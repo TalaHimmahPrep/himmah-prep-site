@@ -26,10 +26,20 @@ function RouteChangeTracker() {
     }
     isFirstRender.current = false;
 
-    // Standard Lead event when a consultation request lands on the thank-you page.
-    // This is the conversion event the Meta Leads campaign optimises on.
+    // Conversion events when a consultation request lands on the thank-you page.
+    // The /apply form asks which annual plan the family is considering. Only a
+    // qualified answer fires the standard Lead event (what the Meta Leads
+    // campaign optimises on). "Just exploring" fires a custom event instead, so
+    // Meta stops learning from free-advice seekers but we can still see them.
     if (fbq && pathname === "/apply/thank-you") {
-      fbq("track", "Lead", { content_name: "consultation-request" });
+      const plan = searchParams.get("plan") ?? "";
+      // "q" is set by LeadForm: 1 when the qualifying answer counts as a real lead.
+      const qualified = searchParams.get("q") === "1";
+      if (qualified) {
+        fbq("track", "Lead", { content_name: "consultation-request", content_category: plan });
+      } else {
+        fbq("trackCustom", "ExploringLead", { content_name: "consultation-request" });
+      }
     }
   }, [pathname, searchParams]);
 
