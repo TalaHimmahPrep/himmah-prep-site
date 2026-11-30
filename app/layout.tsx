@@ -3,7 +3,6 @@ import { Instrument_Sans, Instrument_Serif, Source_Serif_4 } from "next/font/goo
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Cursor } from "@/components/Cursor";
-import { ConsultPopup } from "@/components/ConsultPopup";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { JsonLd, ORG_LD } from "@/components/JsonLd";
 import { MetaPixel } from "@/components/MetaPixel";
@@ -103,7 +102,6 @@ export default function RootLayout({
         <JsonLd data={ORG_LD} />
         <Cursor />
         {children}
-        <ConsultPopup />
         <WhatsAppButton />
         <Analytics />
         <SpeedInsights />
