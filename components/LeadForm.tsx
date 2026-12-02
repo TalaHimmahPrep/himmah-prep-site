@@ -9,7 +9,8 @@ type Status = "idle" | "submitting" | "error";
 // "I'm the student" see a note instead of the form and cannot submit.
 type Who = null | "parent" | "student";
 // Plan answers that do not fire the Lead pixel event (see MetaPixel.tsx).
-const UNQUALIFIED = new Set(["Exploring"]);
+// "Not sure yet" answers to "What are you looking for?" count as exploring, not a qualified lead.
+const UNQUALIFIED = new Set(["Not sure yet — want advice"]);
 
 export function LeadForm() {
   const router = useRouter();
@@ -34,7 +35,6 @@ export function LeadForm() {
         data.get("parentPhone") ?? ""
       )}`.trim(),
       lookingFor: String(data.get("lookingFor") ?? ""),
-      plan: String(data.get("plan") ?? ""),
       website: String(data.get("website") ?? ""),
       // Ad attribution: /apply?source=fb-<concept> is forwarded to /api/lead
       source:
@@ -55,9 +55,9 @@ export function LeadForm() {
         setError(json.error ?? "Something went wrong. Please email us instead.");
         return;
       }
-      // Pass the plan answer through so the pixel can fire Lead only for
+      // Pass the "looking for" answer through so the pixel can fire Lead only for
       // qualified requests (see components/MetaPixel.tsx).
-      const plan = String(data.get("plan") ?? "");
+      const plan = String(data.get("lookingFor") ?? "");
       const q = plan && !UNQUALIFIED.has(plan) ? "1" : "0";
       form.reset();
       router.push(`/apply/thank-you?plan=${encodeURIComponent(plan)}&q=${q}`);
@@ -182,20 +182,9 @@ export function LeadForm() {
           <option>Not sure yet — want advice</option>
         </select>
       </label>
-      <label className="full">
-        <span>Which plan are you considering?</span>
-        <select name="plan" required defaultValue="">
-          <option value="" disabled>
-            Select…
-          </option>
-          <option value="Foundation">Foundation — one private session a month</option>
-          <option value="Signature">Signature — two sessions a month, essays reviewed every two weeks</option>
-          <option value="Elite">Elite — weekly sessions, unlimited essay reviews</option>
-          <option value="Essays or SAT only">Essay support or SAT tutoring only</option>
-          <option value="Exploring">Not sure yet — just exploring</option>
-        </select>
-        <small className="field-note">Full counseling starts at $2,000 USD a year. All plans are annual, and pricing is confirmed on the call.</small>
-      </label>
+      <p className="field-note full">
+        Full counseling starts at $2,000 USD a year. All plans are annual, and pricing is confirmed on the call.
+      </p>
 
       {/* Honeypot — visually hidden, ignored by humans, filled by bots */}
       <input
