@@ -35,7 +35,6 @@ export function LeadForm() {
       )}`.trim(),
       lookingFor: String(data.get("lookingFor") ?? ""),
       plan: String(data.get("plan") ?? ""),
-      referredBy: String(data.get("referredBy") ?? ""),
       website: String(data.get("website") ?? ""),
       // Ad attribution: /apply?source=fb-<concept> is forwarded to /api/lead
       source:
@@ -184,7 +183,7 @@ export function LeadForm() {
         </select>
       </label>
       <label className="full">
-        <span>Our counseling plans are annual. Which are you considering?</span>
+        <span>Which plan are you considering?</span>
         <select name="plan" required defaultValue="">
           <option value="" disabled>
             Select…
@@ -195,16 +194,7 @@ export function LeadForm() {
           <option value="Essays or SAT only">Essay support or SAT tutoring only</option>
           <option value="Exploring">Not sure yet — just exploring</option>
         </select>
-        <small className="field-note">Plans are built around each family&apos;s budget, starting at $2,000 USD a year. Pricing is confirmed on the call.</small>
-      </label>
-      <label className="full">
-        <span>Referred by a Himmah Prep family? (optional)</span>
-        <input
-          type="text"
-          name="referredBy"
-          placeholder="Name of the family or student who referred you"
-          autoComplete="off"
-        />
+        <small className="field-note">Full counseling starts at $2,000 USD a year. All plans are annual, and pricing is confirmed on the call.</small>
       </label>
 
       {/* Honeypot — visually hidden, ignored by humans, filled by bots */}
