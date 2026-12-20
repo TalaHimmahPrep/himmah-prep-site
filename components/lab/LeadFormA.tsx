@@ -1,5 +1,5 @@
 "use client";
-// Version A — three fields. Grade, the student's first name, a WhatsApp number. Nothing else.
+// Version A — grade, parent name, student's first name, WhatsApp number, optional email.
 // Three looks: "card" (white card + chips), "letter" (a sentence you fill in, on paper), "panel" (on maroon).
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -25,8 +25,9 @@ export function LeadFormA({ look = "card", live = false }: { look?: "card" | "le
     setBusy(true); setError(null);
     try {
       const parentName = String(f.get("parentName") ?? "").trim();
+      const email = String(f.get("email") ?? "").trim();
       const opts = live ? { source: "main-form", thankYou: "/apply/thank-you" } : {};
-      router.push(await submitLead({ grade, studentName, parentName, phoneCode: code, phone }, `a-${look}`, String(f.get("website") ?? ""), opts));
+      router.push(await submitLead({ grade, studentName, parentName, phoneCode: code, phone, email }, `a-${look}`, String(f.get("website") ?? ""), opts));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setBusy(false);
@@ -112,10 +113,13 @@ export function LeadFormA({ look = "card", live = false }: { look?: "card" | "le
         <label className="lab-field"><span>Your name</span><input name="parentName" required placeholder="Noura Al-Hassan" autoComplete="name" /></label>
         <label className="lab-field"><span>Student&apos;s first name</span><input name="studentName" required placeholder="Layla" autoComplete="off" /></label>
       </div>
-      <label className="lab-field">
-        <span>Your WhatsApp number</span>
-        <div className="lab-phone">{codeSelect}<input name="phone" type="tel" inputMode="tel" required placeholder="5X XXX XXXX" autoComplete="tel-national" /></div>
-      </label>
+      <div className="lab-grid">
+        <label className="lab-field">
+          <span>Your WhatsApp number</span>
+          <div className="lab-phone">{codeSelect}<input name="phone" type="tel" inputMode="tel" required placeholder="5X XXX XXXX" autoComplete="tel-national" /></div>
+        </label>
+        <label className="lab-field"><span>Your email <em>optional</em></span><input name="email" type="email" inputMode="email" placeholder="you@example.com" autoComplete="email" /></label>
+      </div>
       {honeypot}
       <button type="submit" className="lab-submit" disabled={busy}>{busy ? "Sending…" : "Request a call"}</button>
       <p className="lab-fine">A senior counselor messages you on WhatsApp within one working day to fix a time. No email, no account.</p>

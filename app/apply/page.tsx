@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  ["Four fields, under a minute", "Just enough for us to know who we're calling about."],
+  ["Five fields, under a minute", "Just enough for us to know who we're calling about."],
   ["A WhatsApp message within a working day", "A senior counselor, not a sales team, to fix a time that suits you."],
   ["A 15-minute call", "Where the student stands, a realistic first list, one clear next step. No pressure."],
 ];
@@ -39,7 +39,7 @@ export default function ApplyPage() {
                 Let&apos;s talk about <em>the&nbsp;student.</em>
               </h1>
               <p className="lead">
-                Four fields, then a senior counselor messages you on WhatsApp to fix a free
+                Five fields, then a senior counselor messages you on WhatsApp to fix a free
                 15-minute call. You&apos;ll leave it with a candid read on where the student stands.
               </p>
               <ul className="trust-row">
