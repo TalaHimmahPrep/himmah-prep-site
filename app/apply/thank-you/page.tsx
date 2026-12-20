@@ -32,7 +32,7 @@ export default async function ApplyThankYouPage({
               {parent ? `Thank you, ${parent}.` : "Thank you."} <em>We&apos;ll be in touch on WhatsApp.</em>
             </h1>
             <p className="lead">
-              A senior counselor will message you within one working day to fix a 15-minute call
+              A senior counselor will message you within one working day to fix a 15&#8209;minute call
               {student ? ` about ${student}` : ""}
               {g ? ` (${g})` : ""}. The message comes from Himmah Prep, so save the number when it arrives.
             </p>

@@ -132,17 +132,19 @@
 
 /* lab thank-you */
 .lab-ty .display { max-width: 18ch; }
-.lab-ty-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px; }
-.lab-ty-grid { max-width: var(--max-w); margin: 0 auto; padding: 0 40px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.lab-ty-card { background: var(--color-surface); border: 1px solid var(--color-line-2); border-radius: 20px; padding: 28px 30px; box-shadow: var(--shadow-card); }
-.lab-ty-list { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: ty; display: grid; gap: 14px; }
-.lab-ty-list li { counter-increment: ty; display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; }
+.lab-ty .lead { max-width: 56ch; line-height: 1.65; }
+.lab-ty { padding-bottom: 28px; }
+.lab-ty-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 34px; }
+.lab-ty-grid { max-width: var(--max-w); margin: 0 auto; padding: 56px 40px 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.lab-ty-card { background: var(--color-surface); border: 1px solid var(--color-line-2); border-radius: 20px; padding: 36px 38px 40px; box-shadow: var(--shadow-card); }
+.lab-ty-list { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: ty; display: grid; gap: 24px; }
+.lab-ty-list li { counter-increment: ty; display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
 .lab-ty-list li::before { content: "0" counter(ty); font-family: var(--font-serif); font-size: 22px; color: var(--color-accent-2); grid-row: span 2; line-height: 1; }
 .lab-ty-list b { font-weight: 600; color: var(--color-ink); font-size: 15px; }
-.lab-ty-list span { font-size: 13.5px; color: var(--color-muted); line-height: 1.5; }
-.lab-ty-p { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-muted); }
+.lab-ty-list span { font-size: 14px; color: var(--color-muted); line-height: 1.6; }
+.lab-ty-p { margin: 18px 0 0; font-size: 15px; line-height: 1.7; color: var(--color-muted); }
 .lab-ty-p a { color: var(--color-primary); font-weight: 600; text-decoration: none; }
-@media (max-width: 760px) { .lab-ty-grid { grid-template-columns: 1fr; padding: 0 20px 56px; } }
+@media (max-width: 760px) { .lab-ty-grid { grid-template-columns: 1fr; padding: 40px 20px 64px; gap: 20px; } .lab-ty-card { padding: 30px 26px 32px; } }
 
 /* gate above the card form */
 .lab.after-gate { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--color-line); }
