@@ -2,65 +2,69 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { GuideCover } from "@/components/GuideCover";
 import { BOOKING_URL } from "@/lib/booking";
+import "../form.css";
 
 export const metadata: Metadata = {
   title: "Thank you — Himmah Prep",
-  description:
-    "Thanks for requesting a consultation. Pick a time for your free 15-minute call.",
+  description: "Thanks for requesting a consultation. A senior counselor will message you on WhatsApp.",
   robots: { index: false, follow: false },
 };
 
-export default function ApplyThankYouPage() {
+// The form passes n (student), p (parent first name), g (grade) and q=1, which
+// components/MetaPixel.tsx reads to fire the Lead conversion on this page.
+export default async function ApplyThankYouPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ n?: string; g?: string; p?: string }>;
+}) {
+  const { n, g, p } = await searchParams;
+  const student = n?.trim();
+  const parent = p?.trim();
   return (
     <>
       <Header />
       <main>
         <section className="page-hero page-hero-tight">
-          <div className="page-hero-inner">
-            <p className="eyebrow">One more step</p>
+          <div className="page-hero-inner lab-ty">
+            <p className="eyebrow">Received</p>
             <h1 className="display">
-              Pick a time <em>for your call.</em>
+              {parent ? `Thank you, ${parent}.` : "Thank you."} <em>We&apos;ll be in touch on WhatsApp.</em>
             </h1>
             <p className="lead">
-              Choose a 15-minute slot that suits you and we&apos;ll call you on the WhatsApp number
-              you gave us. It takes about 20 seconds.
+              A senior counselor will message you within one working day to fix a 15-minute call
+              {student ? ` about ${student}` : ""}
+              {g ? ` (${g})` : ""}. The message comes from Himmah Prep, so save the number when it arrives.
             </p>
-            <p style={{ marginTop: 24 }}>
+            <div className="lab-ty-actions">
               <a className="btn btn-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Choose a time &rarr;
+                Pick a time now instead &rarr;
               </a>
-            </p>
-            <p className="muted-sm" style={{ marginTop: 14 }}>
-              Prefer we pick? Do nothing and a senior advisor will message you within one business day.
-            </p>
+              <span className="muted-sm" style={{ textTransform: "none", letterSpacing: 0, fontSize: 13 }}>
+                Optional. If you do nothing, we message you.
+              </span>
+            </div>
           </div>
         </section>
 
-        <section className="shop-grid">
-          <Link href="/shop/p/guide" className="product-card">
-            <div className="product-cover">
-              <GuideCover />
-            </div>
-            <div className="product-meta">
-              <p className="eyebrow">While you wait — students often start here</p>
-              <h2 className="serif product-title">
-                The U.S. Application <em>Guide.</em>
-              </h2>
-              <p className="muted">
-                Everything our advisors wish every Gulf student knew before junior year — written
-                down in 58 pages. Includes four full accepted essays from students admitted to
-                Stanford, Harvard, Emory, and UIUC.
-              </p>
-              <div className="product-price-row">
-                <p className="product-price">
-                  <s>$49</s> <strong>$19</strong>
-                </p>
-                <span className="btn btn-primary">Get the guide &rarr;</span>
-              </div>
-            </div>
-          </Link>
+        <section className="lab-ty-grid">
+          <div className="lab-ty-card">
+            <p className="eyebrow">Worth having ready for the call</p>
+            <ol className="lab-ty-list">
+              <li><b>The latest report card</b><span>Grades and the subjects being taken this year.</span></li>
+              <li><b>What they do outside class</b><span>Clubs, sport, anything they have started or built. A rough list is fine.</span></li>
+              <li><b>Your questions</b><span>Which universities, which country, what it costs, when to start. Ask anything.</span></li>
+            </ol>
+          </div>
+          <div className="lab-ty-card">
+            <p className="eyebrow">What the call is</p>
+            <p className="lab-ty-p">
+              Fifteen minutes with a senior counselor, not a sales team. You leave with a candid read on where
+              the student stands, a realistic first list, and one clear next step. If we are not the right fit,
+              we will say so.
+            </p>
+            <p className="lab-ty-p"><Link href="/results">Where Himmah Prep students have been accepted &rarr;</Link></p>
+          </div>
         </section>
       </main>
       <Footer />

@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { LeadForm } from "@/components/LeadForm";
 import { AcceptedRotator } from "@/components/AcceptedRotator";
+import { LeadFormA } from "@/components/lab/LeadFormA";
+import "./form.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.himmahprep.com/apply" },
-  title: "Apply for a Free Consultation for College Counseling — Himmah Prep",
+  title: "Free College Counseling Consultation | Himmah Prep",
   description:
-    "Book a free consultation with Ivy League college advisors. Limited spots available. Students admitted to Harvard, Stanford, MIT, and every top 20 US university. Founded by Harvard and UPenn graduates.",
+    "Request a free consultation with Ivy League college advisors. Students accepted to Harvard, Stanford, MIT and every top 20 US university.",
   openGraph: {
-    title: "Apply for a Free Consultation for College Counseling — Himmah Prep",
+    title: "Request a Free Consultation for College Counseling — Himmah Prep",
     description:
-      "Book a free consultation with Ivy League college advisors. Students admitted to Harvard, Stanford, MIT, and every top 20 US university.",
+      "Request a free consultation with Ivy League college advisors. Students accepted to Harvard, Stanford, MIT and every top 20 US university.",
     url: "https://www.himmahprep.com/apply",
+    images: OG_IMAGE,
   },
 };
+
+const STEPS = [
+  ["Four fields, under a minute", "Just enough for us to know who we're calling about."],
+  ["A WhatsApp message within a working day", "A senior counselor, not a sales team, to fix a time that suits you."],
+  ["A 15-minute call", "Where the student stands, a realistic first list, one clear next step. No pressure."],
+];
 
 export default function ApplyPage() {
   return (
@@ -25,19 +34,19 @@ export default function ApplyPage() {
         <section className="page-hero apply-hero">
           <div className="page-hero-inner apply-hero-split">
             <div>
-            <p className="eyebrow">Free consultation</p>
-            <h1 className="display">
-              Tell us about <em>the&nbsp;student.</em>
-            </h1>
-            <p className="lead">
-              A free 15-minute call with one of our senior advisors. You'll leave with a candid
-              read on where the student stands, and the honest version of how we'd help.
-            </p>
-            <ul className="trust-row">
-              <li>Founded by Harvard &amp; UPenn graduates</li>
-              <li>100% college acceptance track record</li>
-              <li>Students admitted to every top-20 US university</li>
-            </ul>
+              <p className="eyebrow">Free consultation</p>
+              <h1 className="display">
+                Let&apos;s talk about <em>the&nbsp;student.</em>
+              </h1>
+              <p className="lead">
+                Four fields, then a senior counselor messages you on WhatsApp to fix a free
+                15-minute call. You&apos;ll leave it with a candid read on where the student stands.
+              </p>
+              <ul className="trust-row">
+                <li>Founded by Harvard &amp; UPenn graduates</li>
+                <li>Students accepted to every Ivy League university</li>
+                <li>Oxford and Cambridge too. Since 2020</li>
+              </ul>
             </div>
             <div className="letters-desktop">
               <AcceptedRotator />
@@ -47,7 +56,7 @@ export default function ApplyPage() {
 
         <section className="apply-grid">
           <div className="apply-form-card">
-            <LeadForm />
+            <LeadFormA look="card" live />
           </div>
           <div className="letters-mobile">
             <AcceptedRotator />
@@ -55,36 +64,19 @@ export default function ApplyPage() {
           <aside className="apply-side">
             <p className="eyebrow">What happens next</p>
             <ol className="steps">
-              <li>
-                <span className="step-num serif">01</span>
-                <div>
-                  <h4>Complete the 2-minute form</h4>
-                  <p className="muted">
-                    Just enough for us to understand the student and their goals.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="step-num serif">02</span>
-                <div>
-                  <h4>Pick a time on the next page</h4>
-                  <p className="muted">
-                    Choose a 15-minute slot that suits you. We call you; nothing to download.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span className="step-num serif">03</span>
-                <div>
-                  <h4>15-minute call</h4>
-                  <p className="muted">
-                    Where the student stands, a realistic first list, one clear next step. No pressure.
-                  </p>
-                </div>
-              </li>
+              {STEPS.map(([h, p], i) => (
+                <li key={h}>
+                  <span className="step-num serif">0{i + 1}</span>
+                  <div>
+                    <h4>{h}</h4>
+                    <p className="muted">{p}</p>
+                  </div>
+                </li>
+              ))}
             </ol>
             <p className="apply-note muted-sm">
-              All enquiries are confidential. All consultations are with an Ivy League graduate.
+              All enquiries are confidential. Full counseling starts at $2,000 a year; pricing is
+              confirmed on the call.
             </p>
           </aside>
         </section>

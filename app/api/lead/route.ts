@@ -54,14 +54,17 @@ export async function POST(req: Request) {
   const source = isString(body.source) ? body.source.trim() : "main-form";
   const isBootcampEnrollment = source.startsWith("sat-bootcamp");
 
-  if (!studentName || !parentEmail) {
+  // A consultation lead needs the student's name plus either an email or a
+  // WhatsApp number (the /apply-lab forms collect a number only).
+  const hasPhone = parentPhone.replace(/\D/g, "").length >= 7;
+  if (!studentName || (!parentEmail && !hasPhone)) {
     return NextResponse.json(
       { ok: false, error: "Missing required field" },
       { status: 400 }
     );
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail)) {
+  if (parentEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail)) {
     return NextResponse.json(
       { ok: false, error: "Invalid email" },
       { status: 400 }
@@ -98,7 +101,7 @@ export async function POST(req: Request) {
     ...(parentName && { parentName }),
     studentName,
     gradeLevel: gradeLabel,
-    parentEmail,
+    parentEmail: parentEmail || "not given",
     ...(studentEmail && { studentEmail }),
     ...(studentPhone && { studentPhone }),
     ...(school && { school }),
@@ -109,7 +112,7 @@ export async function POST(req: Request) {
     ...(referredBy && { referredBy }),
     source,
     _subject: subject,
-    _replyto: parentEmail,
+    ...(parentEmail && { _replyto: parentEmail }),
     userAgent: req.headers.get("user-agent") ?? "",
     referer: req.headers.get("referer") ?? "",
   };
