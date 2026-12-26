@@ -7,7 +7,6 @@ import { UniversityLogo, type UniversitySlug } from "@/components/UniversityLogo
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceTabs } from "@/components/home/ServiceTabs";
 import { StickyNav } from "@/components/home/StickyNav";
-import { WhatsAppPopup } from "@/components/home/WhatsAppPopup";
 import { Reveal } from "@/components/home/Reveal";
 import { GradePlanner } from "@/components/home/GradePlanner";
 import { StatCounter } from "@/components/home/StatCounter";
@@ -103,7 +102,6 @@ export default function HomePage() {
       <JsonLd data={HOME_FAQ_LD} />
       <Reveal />
       <StickyNav />
-      <WhatsAppPopup />
 
       <main>
         {/* ---- Hero ---- */}

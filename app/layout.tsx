@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Cursor } from "@/components/Cursor";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { WhatsAppPopup } from "@/components/WhatsAppPopup";
 import { JsonLd, ORG_LD } from "@/components/JsonLd";
 import { MetaPixel } from "@/components/MetaPixel";
 import { LookSwitcher } from "@/components/LookSwitcher";
@@ -103,6 +104,7 @@ export default function RootLayout({
         <Cursor />
         {children}
         <WhatsAppButton />
+        <WhatsAppPopup />
         <Analytics />
         <SpeedInsights />
         <MetaPixel />

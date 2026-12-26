@@ -1,23 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 /** Himmah Prep WhatsApp Business number (same as the floating button). */
 const WHATSAPP_NUMBER = "447417353967";
 const MESSAGE = "Hi Himmah Prep, I have a question about admissions help for my child.";
 const STORAGE_KEY = "hp-wa-popup-dismissed";
-const SCROLL_TRIGGER = 0.6; // of one viewport height
-const SHOW_DELAY_MS = 900;
+const SCROLL_TRIGGER = 0.25; // of one viewport height
+const SHOW_DELAY_MS = 500;
+
+// The apply pages have their own form; private enrolment and intake pages have their own flow.
+const HIDDEN_PREFIXES = ["/apply", "/enroll/", "/review/intake"];
 
 /**
- * Home page only. A small card above the floating WhatsApp button that
+ * Every page except the apply, enrolment and intake pages. A small card above the floating WhatsApp button that
  * appears once the visitor has scrolled a bit. Closing it keeps it
  * closed for the rest of the browser session.
  */
 export function WhatsAppPopup() {
+  const pathname = usePathname();
+  const hidden = HIDDEN_PREFIXES.some((p) => pathname.startsWith(p));
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (hidden) return;
     try {
       if (sessionStorage.getItem(STORAGE_KEY)) return;
     } catch {
@@ -35,7 +42,7 @@ export function WhatsAppPopup() {
       window.removeEventListener("scroll", onScroll);
       if (timer) window.clearTimeout(timer);
     };
-  }, []);
+  }, [hidden]);
 
   const close = () => {
     setOpen(false);
@@ -54,7 +61,7 @@ export function WhatsAppPopup() {
     close();
   };
 
-  if (!open) return null;
+  if (hidden || !open) return null;
 
   return (
     <div className="wa-pop" role="dialog" aria-label="Message Himmah Prep on WhatsApp">
